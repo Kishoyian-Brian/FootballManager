@@ -1,0 +1,331 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+//  Relationships
+
+enum UserRole {
+  USER
+  ADMIN
+  MODERATOR
+}
+
+enum FixtureStatus {
+  SCHEDULED
+  LIVE
+  HALFITIME
+  FINISHED
+  POSTPONED
+  ABANDONED
+}
+
+enum MarketStatus {
+  OPENED
+  SUSPENDED
+  CLOSED
+  SETTLED
+}
+
+enum BetStatus {
+  PENDING
+  ACCEPTED
+  WON
+  LOST
+  VOID
+  CANCELLED
+}
+
+enum SelectionStatus {
+  PENDING
+  WON
+  LOST
+  VOID
+}
+
+enum WalletsTransactionType {
+  INITIAL_CREDIT
+  BET_STAKE
+  BET_RETURN
+  REFUND
+  ADMIN_ADJUSTMENT
+}
+
+enum EventType {
+  GOAL
+  OWN_GOAL
+  PENALTY
+  YELLOW_CARD
+  RED_CARD
+  SUBSTITUTION
+  VAR
+}
+
+model User {
+  id       String   @id @default(uuid())
+  username String   @unique
+  email    String   @unique
+  password String
+  role     UserRole @default(USER)
+  isActive Boolean  @default(true)
+
+  wallet VirtualWallet?
+  bets   BetSlip[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model VirtualWallet {
+  id      String @id @default(uuid())
+  userId  String @unique
+  balance BigInt @default(0)
+
+  user         User                @relation(fields: [userId], references: [id])
+  transactions WalletTransaction[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model WalletTransaction {
+  id          String                 @id @default(uuid())
+  walletId    String
+  type        WalletsTransactionType
+  amount      BigInt
+  refrence    String?                @unique
+  description String?
+
+  wallet VirtualWallet @relation(fields: [walletId], references: [id])
+
+  createdAt DateTime @default(now())
+
+  @@index([walletId, createdAt])
+}
+
+model Country {
+  id   String @id @default(uuid())
+  name String
+  code String @unique
+
+  competition Competition[]
+  teams       Team[]
+}
+
+model Competition {
+  id   String  @id @default(uuid())
+  name String
+  code String? @unique
+  logo String?
+
+  countryId String?
+  country   Country? @relation(fields: [countryId], references: [id])
+
+  seasons Season[]
+
+  @@index([countryId])
+}
+
+model Season {
+  id            String    @id @default(uuid())
+  name          String
+  startdate     DateTime?
+  endDate       DateTime?
+  isCurrent     Boolean   @default(false)
+  competitionId String
+
+  competition Competition @relation(fields: [competitionId], references: [id])
+
+  teams     SeasonTeam[]
+  fixtures  Fixture[]
+  standings SeasonStanding[]
+
+  @@unique([competitionId, name])
+}
+
+model Team {
+  id        String   @id @default(uuid())
+  name      String
+  shortName String?
+  logo      String?
+  countryId String?
+  country   Country? @relation(fields: [countryId], references: [id])
+
+  homeMatches Fixture[] @relation("Home Team")
+  awayMatches Fixture[] @relation("Away Team")
+
+  seasons   SeasonTeam[]
+  players   Player[]
+  standings SeasonStanding[]
+}
+
+model SeasonTeam {
+  id       String @id @default(uuid())
+  seasonId String
+  teamId   String
+
+  season Season @relation(fields: [seasonId], references: [id])
+  team   Team   @relation(fields: [teamId], references: [id])
+
+  @@unique([seasonId, teamId])
+}
+
+model Player {
+  id          String    @id @default(uuid())
+  name        String
+  position    String?
+  nationality String?
+  deteOfBirth DateTime?
+  photo       String?
+
+  teamId String?
+  team   Team?   @relation(fields: [teamId], references: [id])
+
+  @@index([name])
+  @@index([teamId])
+}
+
+model Fixture {
+  id         String        @id @default(uuid())
+  kickoff    DateTime
+  status     FixtureStatus @default(SCHEDULED)
+  homeTeamId String
+  awayTeamId String
+  seasonId   String
+
+  homeScore Int?
+  awayScore Int?
+
+  homeTeam Team   @relation("Home Team", fields: [homeTeamId], references: [id])
+  awayTeam Team   @relation("Away Team", fields: [awayTeamId], references: [id])
+  season   Season @relation(fields: [seasonId], references: [id])
+
+  event   MatchEvent[]
+  markets Market[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([kickoff, status])
+  @@index([seasonId, kickoff])
+  @@index([homeTeamId])
+  @@index([awayTeamId])
+}
+
+model MatchEvent {
+  id          String    @id @default(uuid())
+  fixtureId   String
+  type        EventType
+  minute      Int
+  extarMinute Int?
+  description String?
+
+  fixture Fixture @relation(fields: [fixtureId], references: [id])
+
+  @@index([fixtureId, minute])
+}
+
+model SeasonStanding {
+  id             String @id @default(uuid())
+  seasonId       String
+  teamId         String
+  played         Int    @default(0)
+  won            Int    @default(0)
+  drawn          Int    @default(0)
+  lost           Int    @default(0)
+  goalsFor       Int    @default(0)
+  goalsAgainst   Int    @default(0)
+  goalDifference Int    @default(0)
+  points         Int    @default(0)
+
+  season Season @relation(fields: [seasonId], references: [id])
+  team   Team   @relation(fields: [teamId], references: [id])
+
+  @@unique([seasonId, teamId])
+}
+
+model Market {
+  id        String       @id @default(uuid())
+  fixtureId String
+  name      String
+  status    MarketStatus @default(OPENED)
+
+  fixture Fixture @relation(fields: [fixtureId], references: [id])
+
+  outcomes MarketOutCome[]
+
+  createdAt DateTime @default(now())
+
+  @@index(fixtureId)
+}
+
+model MarketOutCome {
+  id       String          @id @default(uuid())
+  marketId String
+  name     String
+  status   SelectionStatus @default(PENDING)
+
+  market Market @relation(fields: [marketId], references: [id])
+
+  oddHistory OddHistory[]
+  selctions  BetSelection[]
+
+  createdAt DateTime @default(now())
+
+  @@index(marketId)
+}
+
+model OddHistory {
+  id         String   @id @default(uuid())
+  outcomeId  String
+  odds       Float
+  capturedAt DateTime @default(now())
+
+  outcome MarketOutCome @relation(fields: [outcomeId], references: [id])
+
+  @@index([outcomeId, capturedAt])
+}
+
+model BetSlip {
+  id              String    @id @default(uuid())
+  userId          String
+  stake           BigInt
+  totalOdds       Float
+  potentialReturn BigInt
+  status          BetStatus @default(PENDING)
+
+  user User @relation(fields: [userId], references: [id])
+
+  selections BetSelection[]
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+}
+
+model BetSelection {
+  id              String          @id @default(uuid())
+  betSlipId       String
+  outcomeId       String
+  oddsAtPlacement Float
+  status          SelectionStatus @default(PENDING)
+
+  betSlip BetSlip       @relation(fields: [betSlipId], references: [id])
+  outcome MarketOutCome @relation(fields: [outcomeId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([betSlipId])
+  @@index([outcomeId])
+}
