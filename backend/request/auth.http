@@ -1,0 +1,28 @@
+@baseUrl = http://localhost:3000
+
+### Register User
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+    "name": "Brian",
+    "email": "brian@gmail.com",
+    "password":"password123"
+}
+
+###
+
+### Login User
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email":"brian@gmail.com",
+    "password":"password123"
+}
+
+###
+
+###Get authenticated profile
+GET {{baseUrl}}/auth/profile
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1ZjlmNjc2NC0yMmJhLTQ3ZTUtYjk3Ny01MmRiMmM1NDZkNDUiLCJ1c2VybmFtZSI6IkJyaWFuIiwicm9sZSI6IlVTRVIiLCJpYXQiOjE3OTY2Nzg4NDgsImV4cCI6MTc5Njc2NTI0OH0.9h-RyAqb47FJdsf9i6udQvV_Ct8wHSB0IwQlNuXi_8c

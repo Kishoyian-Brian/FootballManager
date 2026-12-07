@@ -1,0 +1,18 @@
+@baseUrl = http://localhost:3000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1ZjlmNjc2NC0yMmJhLTQ3ZTUtYjk3Ny01MmRiMmM1NDZkNDUiLCJ1c2VybmFtZSI6IkJyaWFuIiwicm9sZSI6IlVTRVIiLCJpYXQiOjE3OTY2Nzg4NDgsImV4cCI6MTc5Njc2NTI0OH0.9h-RyAqb47FJdsf9i6udQvV_Ct8wHSB0IwQlNuXi_8c
+@userId = 5f9f6764-22ba-47e5-b977-52db2c5
+
+
+### Updaet my userName
+PATCH {{baseUrl}}/user/me
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "username": "briannnnn"
+}
+
+### Get all users 
+GET {{baseUrl}}/user/{{userId}}
+Authorization: Bearer {{token}}
+
