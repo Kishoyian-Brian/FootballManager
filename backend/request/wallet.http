@@ -1,0 +1,27 @@
+@baseUrl = http://localhost:3000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyMmMyZDdhMC0wMDU5LTQ0MTQtOWUxYy1mMzVjZDgxNDMzZGYiLCJ1c2VybmFtZSI6Ik5vb3IiLCJyb2xlIjoiVVNFUiIsImlhdCI6MTc5NjcyODQxNywiZXhwIjoxNzk2ODE0ODE3fQ.w0zfJcl3kwrkaGISIYyx-hIEVP69I6WcpBEfqY074Gw
+
+
+###  register a new user and login to get the token to see if the bonus is working 
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+    "name": "Noor",
+    "email": "noor@gmail.com",
+    "password":"password123"
+}
+
+### Login User
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email":"noor@gmail.com",
+    "password":"password123"
+}
+
+### get wallet balance
+
+GET {{baseUrl}}/wallet/transactions
+Authorization: Bearer {{token}}
