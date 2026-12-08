@@ -27,12 +27,27 @@ export class AuthService {
         }
 
         const hashedPassword = await bcrypt.hash(dto.password, 12);
+        const INITAL_CREDIT =100n;
 
         const user = await this.prisma.user.create({
             data: {
                 username: dto.name,
                 email: dto.email,
-                password: hashedPassword
+                password: hashedPassword,
+
+                wallet:{
+                    create: {
+                        balance:INITAL_CREDIT,
+
+                        transactions: {
+                            create: {
+                                type: 'INITIAL_CREDIT',
+                                amount:INITAL_CREDIT,
+                                description:'Welcome Bonus'
+                            }
+                        }
+                    }
+                }
             },
 
             select: {
