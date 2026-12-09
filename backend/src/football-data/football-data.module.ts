@@ -12,7 +12,7 @@ import { HttpModule } from '@nestjs/axios';
       inject:[ConfigService],
       useFactory:(config:ConfigService)=>({
         baseURL:config.getOrThrow<string>(
-          'API_FOOTBALL_URL'
+          'API_FOOTBAL_BASE_URL'
         ),timeout:1000,
         maxRedirect:3,
         headers:{
