@@ -1,0 +1,17 @@
+@baseUrl=http://localhost:3000
+
+### Get All Competition
+GET {{baseUrl}}/competitions?countryCode=GB
+
+### Search Competition
+GET {{baseUrl}}/competitions?search=Premier
+
+###Filter Competition By Country
+GEt {{baseUrl}}/competitions?countryCode=GB
+
+### Testing Pagination
+Get {{baseUrl}}/competitions?page=1&limit=10
+
+
+### Get Competition By Id
+Get {{baseUrl}}/competitions/uud here

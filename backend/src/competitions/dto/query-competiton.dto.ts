@@ -5,7 +5,7 @@ export class QueryCompetitonsDto{
     @IsOptional()
     @IsString()
     @MaxLength(100)
-    saerch?:string;
+    search?:string;
 
     @IsOptional()
     @IsString()

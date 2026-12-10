@@ -1,7 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { QueryCompetitonsDto } from './dto/query-competiton.dto.js';
-import { contains } from 'class-validator';
 
 @Injectable()
 export class CompetitionsService {
@@ -12,9 +11,9 @@ export class CompetitionsService {
     const limit = query.limit ?? 20;
     const skip = (page - 1) * limit;
     const where = {
-      ...(query.saerch && {
+      ...(query.search && {
         name: {
-          contains: query.saerch.trim(),
+          contains: query.search.trim(),
         },
       }),
       ...(query.countryCode && {
@@ -25,7 +24,7 @@ export class CompetitionsService {
         },
       }),
     };
-    const [competitio, total] = await this.prisma.$transaction([
+    const [competition, total] = await this.prisma.$transaction([
       this.prisma.competition.findMany({
         where,
         skip,
@@ -46,7 +45,7 @@ export class CompetitionsService {
       this.prisma.competition.count({ where }),
     ]);
     return {
-      data: CompetitionsService,
+      data: competition,
       pagination: {
         total,
         page,
