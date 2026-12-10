@@ -56,28 +56,23 @@ export class CompetitionsService {
     };
   }
 
-  async findOne(id:string){
+  async findOne(id: string) {
     const competition = await this.prisma.competition.findUnique({
-        where:{id},
-        include:{
-            country:true,
-            seasons:{
-                orderBy:{
-                    startdate:'desc'
-                }
-            }
-        }
-    })
+      where: { id },
+      include: {
+        country: true,
+        seasons: {
+          orderBy: {
+            startdate: 'desc',
+          },
+        },
+      },
+    });
 
-    if(!competition){
-        throw new NotFoundException('Competition Not Found')
+    if (!competition) {
+      throw new NotFoundException('Competition Not Found');
     }
 
-    return competition
-
-
+    return competition;
   }
-
-
-
 }
