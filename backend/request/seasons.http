@@ -1,0 +1,14 @@
+@baseUrl = http://localhost:3000
+
+### Get all Seasons
+GET http://localhost:3000/seasons
+
+### Search Seasons
+GET http://localhost:3000/seasons?search=2025
+
+### Filter By Competitions
+GET http/localhost:3000/seasons?competitionId=CompID
+
+### GEt Current Season
+Get {{baseUrl}}/seasons?isCurrent=true
+
