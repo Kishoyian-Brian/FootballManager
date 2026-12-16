@@ -8,6 +8,7 @@ import { WalletModule } from './wallet/wallet.module.js';
 import { FootballDataModule } from './football-data/football-data.module.js';
 import { CompetitionsModule } from './competitions/competitions.module.js';
 import { SeasonsModule } from './seasons/seasons.module.js';
+import { TeamsModule } from './teams/teams.module.js';
 
 @Module({
   imports: [
@@ -21,6 +22,7 @@ import { SeasonsModule } from './seasons/seasons.module.js';
     FootballDataModule,
     CompetitionsModule,
     SeasonsModule,
+    TeamsModule,
   ],
 })
 export class AppModule {}
