@@ -9,6 +9,7 @@ import { FootballDataModule } from './football-data/football-data.module.js';
 import { CompetitionsModule } from './competitions/competitions.module.js';
 import { SeasonsModule } from './seasons/seasons.module.js';
 import { TeamsModule } from './teams/teams.module.js';
+import { FixturesModule } from './fixtures/fixtures.module.js';
 
 @Module({
   imports: [
@@ -23,6 +24,7 @@ import { TeamsModule } from './teams/teams.module.js';
     CompetitionsModule,
     SeasonsModule,
     TeamsModule,
+    FixturesModule,
   ],
 })
 export class AppModule {}
