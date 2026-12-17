@@ -1,0 +1,10 @@
+@baseUrl=http://localhost:3000
+
+### Get All Teams
+GET {{baseUrl}}/teams
+
+### Search A specific Team
+GET {{baseUrl}}/teams?search=Manchester
+
+### Filter Team By Country Code
+GET {{baseUrl}}/teams?countryCode=GB
