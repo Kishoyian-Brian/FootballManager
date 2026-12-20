@@ -10,6 +10,7 @@ import { CompetitionsModule } from './competitions/competitions.module.js';
 import { SeasonsModule } from './seasons/seasons.module.js';
 import { TeamsModule } from './teams/teams.module.js';
 import { FixturesModule } from './fixtures/fixtures.module.js';
+import { MatchEventsModule } from './match-events/match-events.module.js';
 
 @Module({
   imports: [
@@ -25,6 +26,7 @@ import { FixturesModule } from './fixtures/fixtures.module.js';
     SeasonsModule,
     TeamsModule,
     FixturesModule,
+    MatchEventsModule,
   ],
 })
 export class AppModule {}
