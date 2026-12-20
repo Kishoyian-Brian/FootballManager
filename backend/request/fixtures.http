@@ -1,0 +1,43 @@
+@baseUrl = http://localhost:3000
+
+### 1. Get all fixtures
+GET {{baseUrl}}/fixtures
+
+### 2. Filter by season
+GET {{baseUrl}}/fixtures?seasonId=YOUR_SEASON_UUID
+
+### 3. Filter by competition
+GET {{baseUrl}}/fixtures?competitionId=YOUR_COMPETITION_UUID
+
+### 4. Filter by team
+GET {{baseUrl}}/fixtures?teamId=YOUR_TEAM_UUID
+
+### 5. Filter scheduled fixtures
+GET {{baseUrl}}/fixtures?status=SCHEDULED
+
+### 6. Filter live fixtures
+GET {{baseUrl}}/fixtures?status=LIVE
+
+### 7. Filter finished fixtures
+GET {{baseUrl}}/fixtures?status=FINISHED
+
+### 8. Filter by date range
+GET {{baseUrl}}/fixtures?from=2026-12-01T00:00:00.000Z&to=2026-12-31T23:59:59.999Z
+
+### 9. Test pagination
+GET {{baseUrl}}/fixtures?page=1&limit=10
+
+### 10. Get one fixture
+GET {{baseUrl}}/fixtures/YOUR_FIXTURE_UUID
+
+### 11. Invalid UUID
+GET {{baseUrl}}/fixtures/invalid-id
+
+### 12. Nonexistent fixture
+GET {{baseUrl}}/fixtures/00000000-0000-4000-8000-000000000000
+
+### 13. Invalid status
+GET {{baseUrl}}/fixtures?status=INVALID
+
+### 14. Invalid date range
+GET {{baseUrl}}/fixtures?from=2026-12-31T00:00:00.000Z&to=2026-12-01T00:00:00.000Z
